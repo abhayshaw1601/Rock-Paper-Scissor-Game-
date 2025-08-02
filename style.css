@@ -1,0 +1,167 @@
+/* Import a clean, modern font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+/* --- Root Variables for Easy Customization --- */
+:root {
+    --bg-gradient-start: #6dd5ed;
+    --bg-gradient-end: #2193b0;
+    --container-bg: rgba(255, 255, 255, 0.9);
+    --text-color: #333;
+    --header-color: #2c3e50;
+    --button-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    --button-hover-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    --win-color: #2ecc71;
+    --lose-color: #e74c3c;
+    --tie-color: #3498db;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-end));
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 1rem;
+}
+
+.container {
+    background: var(--container-bg);
+    padding: 2.5rem;
+    border-radius: 25px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    text-align: center;
+    width: 95%;
+    max-width: 550px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(10px);
+}
+
+h1 {
+    margin-bottom: 2rem;
+    color: var(--header-color);
+    font-weight: 700;
+}
+
+.choice {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+}
+
+.btn {
+    background: white;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border-radius: 50%;
+    box-shadow: var(--button-shadow);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 110px;
+    height: 110px;
+}
+
+.btn:hover {
+    transform: translateY(-8px) scale(1.05);
+    box-shadow: var(--button-hover-shadow);
+}
+
+.btn:active {
+    transform: translateY(-2px) scale(0.98);
+    box-shadow: var(--button-shadow);
+}
+
+.btn img {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    pointer-events: none; /* Prevents image from interfering with button events */
+}
+
+/* --- Display & Result Area --- */
+.playerChoice,
+.computerChoice,
+.result {
+    margin-top: 1rem;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--text-color);
+    height: 40px; /* Set fixed height to prevent layout shifts */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.result span {
+    font-weight: 700;
+    padding: 0.5rem 1rem;
+    border-radius: 10px;
+    color: white;
+    /* The animation will be triggered by a class from JS */
+    animation-duration: 0.5s;
+    animation-fill-mode: forwards;
+}
+
+/* --- Points Display --- */
+.points {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 2rem;
+    gap: 1rem;
+}
+
+.playerPoint,
+.computerPoint {
+    background-color: #e9ecef;
+    padding: 0.8rem 1.5rem;
+    border-radius: 15px;
+    width: 48%;
+    font-size: 1.1rem;
+    font-weight: 600;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s ease;
+}
+
+.playerPoint span, .computerPoint span {
+    display: inline-block; /* Required for transform to work */
+    transition: transform 0.3s ease;
+}
+
+/* --- ANIMATION CLASSES --- */
+
+/* Class to trigger the result pop-up effect */
+.result-win { background-color: var(--win-color); animation-name: pop-in; }
+.result-lose { background-color: var(--lose-color); animation-name: pop-in; }
+.result-tie { background-color: var(--tie-color); animation-name: pop-in; }
+
+/* Class to trigger the score update pulse */
+.score-update {
+    transform: scale(1.3);
+    color: var(--header-color);
+}
+
+
+/* --- KEYFRAME DEFINITIONS --- */
+
+@keyframes pop-in {
+    0% {
+        transform: scale(0.5);
+        opacity: 0;
+    }
+    80% {
+        transform: scale(1.1);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1);
+    }
+}
